@@ -1,7 +1,10 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
+    // ========================================
     // CURRENT LANGUAGE
+    // ========================================
 
     let currentLanguage =
         localStorage.getItem("nexora-language") || "en";
@@ -11,7 +14,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // ========================================
     // TRANSLATIONS
+    // ========================================
 
     const translations = {
 
@@ -38,6 +43,25 @@ digital solutions that make a real difference.`,
             web: "Web Development",
             ai: "AI Solutions",
             design: "UI/UX Design",
+
+            portfolio: "Our Portfolio",
+            portfolioDescription: "Explore some of our creative digital projects.",
+
+            noirTitle: "NOIR CAFÉ",
+            noirDescription: "A modern bilingual café website featuring an elegant design, interactive menu, and beautiful gallery.",
+
+            nextechTitle: "NEXTECH",
+            nextechDescription: "A modern electronics and technology store featuring product categories, interactive shopping experience, and bilingual support.",
+
+            taskflowTitle: "TASKFLOW",
+            taskflowDescription: "A productivity workspace for managing tasks, tracking progress, organizing categories, and viewing schedules and analytics.",
+
+            projectType: "Project Type:",
+            webDevelopment: "Website Development",
+            ecommerce: "E-Commerce Website",
+            webApplication: "Web Application",
+
+            viewProject: "View Live Project",
 
             prices: "Request a Quote",
 
@@ -110,7 +134,26 @@ digital solutions that make a real difference.`,
             services: "خدماتنا",
             web: "تطوير المواقع",
             ai: "حلول الذكاء الاصطناعي",
-            design: "تصميم واجهة المستخدم وتجربة المستخدم ",
+            design: "تصميم واجهة المستخدم وتجربة المستخدم",
+
+            portfolio: "معرض أعمالنا",
+            portfolioDescription: "اكتشف بعض مشاريعنا الرقمية الإبداعية.",
+
+            noirTitle: "NOIR CAFÉ",
+            noirDescription: "موقع كافيه عصري يدعم العربية والإنجليزية، بتصميم أنيق وقائمة تفاعلية ومعرض صور مميز.",
+
+            nextechTitle: "NEXTECH",
+            nextechDescription: "متجر إلكترونيات وتقنية عصري يضم أقسامًا متنوعة للمنتجات وتجربة تسوق تفاعلية ويدعم اللغتين العربية والإنجليزية.",
+
+            taskflowTitle: "TASKFLOW",
+            taskflowDescription: "مساحة عمل للإنتاجية تساعد على إدارة المهام ومتابعة التقدم وتنظيم التصنيفات وعرض الجداول والتحليلات.",
+
+            projectType: "نوع المشروع:",
+            webDevelopment: "تطوير المواقع",
+            ecommerce: "متجر إلكتروني",
+            webApplication: "تطبيق ويب",
+
+            viewProject: "مشاهدة المشروع",
 
             prices: "اطلب عرض سعر",
 
@@ -163,7 +206,9 @@ digital solutions that make a real difference.`,
     };
 
 
+    // ========================================
     // HELPER FUNCTION
+    // ========================================
 
     function setText(selector, value) {
 
@@ -176,12 +221,16 @@ digital solutions that make a real difference.`,
     }
 
 
+    // ========================================
     // WHATSAPP NUMBER
+    // ========================================
 
     const whatsappNumber = "201029659500";
 
 
+    // ========================================
     // CONTACT FORM
+    // ========================================
 
     const contactForm = document.querySelector("#contact form");
 
@@ -197,6 +246,7 @@ digital solutions that make a real difference.`,
             }
 
             const t = translations[currentLanguage];
+
 
             // GET FORM DATA
 
@@ -296,6 +346,7 @@ ${message}`;
                 "_blank"
             );
 
+
             // FALLBACK IF POPUP IS BLOCKED
 
             if (!whatsappWindow) {
@@ -307,7 +358,9 @@ ${message}`;
     }
 
 
+    // ========================================
     // NAVIGATION
+    // ========================================
 
     const navigationLinks = document.querySelectorAll("nav a");
 
@@ -329,7 +382,9 @@ ${message}`;
     console.log("Website is ready!");
 
 
+    // ========================================
     // DARK MODE AND LIGHT MODE
+    // ========================================
 
     const themeButton = document.querySelector("#theme-toggle");
 
@@ -376,7 +431,9 @@ ${message}`;
     }
 
 
+    // ========================================
     // LANGUAGE TOGGLE
+    // ========================================
 
     const languageButton = document.querySelector("#language-toggle");
 
@@ -405,6 +462,7 @@ ${message}`;
 
         setText('a[href="#about"]', t.about);
         setText('a[href="#services"]', t.services);
+        setText('a[href="#portfolio"]', t.portfolio);
         setText('a[href="#prices"]', t.prices);
         setText('a[href="#contact"]', t.contact);
 
@@ -429,7 +487,9 @@ ${message}`;
         }
 
 
+        // ========================================
         // SERVICES
+        // ========================================
 
         setText("#services h2", t.services);
 
@@ -445,7 +505,129 @@ ${message}`;
         }
 
 
+        // ========================================
+        // PORTFOLIO
+        // ========================================
+
+        setText("#portfolio h2", t.portfolio);
+
+        setText("#portfolio > p", t.portfolioDescription);
+
+
+        // PROJECT 1: NOIR CAFE
+
+        const noirCard =
+            document.querySelectorAll("#portfolio .portfolio-card")[0];
+
+        if (noirCard) {
+
+            setText(
+                "#portfolio .portfolio-card:nth-of-type(1) h3",
+                t.noirTitle
+            );
+
+            const description = noirCard.querySelectorAll("p");
+
+            if (description[0]) {
+                description[0].textContent = t.noirDescription;
+            }
+
+            if (description[1]) {
+
+                const strong = description[1].querySelector("strong");
+                const span = description[1].querySelector("span");
+
+                if (strong) {
+                    strong.textContent = t.projectType;
+                }
+
+                if (span) {
+                    span.textContent = t.webDevelopment;
+                }
+
+            }
+
+            const link = noirCard.querySelector("a");
+
+            if (link) {
+                link.textContent = t.viewProject;
+            }
+
+        }
+
+
+        // PROJECT 2: NEXTECH
+
+        const nextechCard =
+            document.querySelectorAll("#portfolio .portfolio-card")[1];
+
+        if (nextechCard) {
+
+            const title = nextechCard.querySelector("h3");
+
+            if (title) {
+                title.textContent = t.nextechTitle;
+            }
+
+            const description = nextechCard.querySelectorAll("p");
+
+            if (description[0]) {
+                description[0].textContent = t.nextechDescription;
+            }
+
+            if (description[1]) {
+
+                const strong = description[1].querySelector("strong");
+                const span = description[1].querySelector("span");
+
+                if (strong) {
+                    strong.textContent = t.projectType;
+                }
+
+                if (span) {
+                    span.textContent = t.ecommerce;
+                }
+
+            }
+
+            const link = nextechCard.querySelector("a");
+
+            if (link) {
+                link.textContent = t.viewProject;
+            }
+
+        }
+
+
+        // PROJECT 3: TASKFLOW
+
+        const taskflowCard =
+            document.querySelectorAll("#portfolio .portfolio-card")[2];
+
+        if (taskflowCard) {
+            const title = taskflowCard.querySelector("h3");
+            if (title) title.textContent = t.taskflowTitle;
+
+            const description = taskflowCard.querySelectorAll("p");
+            if (description[0]) {
+                description[0].textContent = t.taskflowDescription;
+            }
+
+            if (description[1]) {
+                const strong = description[1].querySelector("strong");
+                const span = description[1].querySelector("span");
+                if (strong) strong.textContent = t.projectType;
+                if (span) span.textContent = t.webApplication;
+            }
+
+            const link = taskflowCard.querySelector("a");
+            if (link) link.textContent = t.viewProject;
+        }
+
+
+        // ========================================
         // REQUEST A QUOTE
+        // ========================================
 
         setText("#prices h2", t.prices);
 
@@ -462,7 +644,9 @@ ${message}`;
         setText("#prices .quote-button", t.quoteButton);
 
 
+        // ========================================
         // CONTACT
+        // ========================================
 
         setText("#contact h2", t.contact);
 
@@ -559,7 +743,12 @@ ${message}`;
 
         // SELECT
 
-        setText("#contact select option", t.select);
+        const selectOption =
+            document.querySelector("#contact select option");
+
+        if (selectOption) {
+            selectOption.textContent = t.select;
+        }
 
 
         // SUBMIT BUTTON
@@ -599,7 +788,9 @@ ${message}`;
     }
 
 
+    // ========================================
     // INITIAL LANGUAGE
+    // ========================================
 
     changeLanguage();
 
@@ -618,5 +809,6 @@ ${message}`;
         });
 
     }
+
 
 });
