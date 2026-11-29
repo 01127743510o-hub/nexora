@@ -1,3 +1,6 @@
+// CONTACT SETTINGS: update the business contact details here.
+const WHATSAPP_NUMBER = "201029659500";
+const CONTACT_EMAIL = "nexora.eg.contact@gmail.com";
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -49,6 +52,7 @@ digital solutions that make a real difference.`,
 
             noirTitle: "NOIR CAFÉ",
             noirDescription: "A modern bilingual café website featuring an elegant design, interactive menu, and beautiful gallery.",
+            noirWebsiteDescription: "A refined café website featuring a specialty coffee menu, photo gallery, bilingual interface, and contact options.",
 
             nextechTitle: "NEXTECH",
             nextechDescription: "A modern electronics and technology store featuring product categories, interactive shopping experience, and bilingual support.",
@@ -141,6 +145,7 @@ digital solutions that make a real difference.`,
 
             noirTitle: "NOIR CAFÉ",
             noirDescription: "موقع كافيه عصري يدعم العربية والإنجليزية، بتصميم أنيق وقائمة تفاعلية ومعرض صور مميز.",
+            noirWebsiteDescription: "موقع كافيه أنيق يضم قائمة للقهوة المختصة ومعرض صور وواجهة ثنائية اللغة وخيارات للتواصل.",
 
             nextechTitle: "NEXTECH",
             nextechDescription: "متجر إلكترونيات وتقنية عصري يضم أقسامًا متنوعة للمنتجات وتجربة تسوق تفاعلية ويدعم اللغتين العربية والإنجليزية.",
@@ -219,13 +224,6 @@ digital solutions that make a real difference.`,
         }
 
     }
-
-
-    // ========================================
-    // WHATSAPP NUMBER
-    // ========================================
-
-    const whatsappNumber = "201029659500";
 
 
     // ========================================
@@ -308,9 +306,9 @@ digital solutions that make a real difference.`,
                         : t.notSpecified;
 
 
-            // CREATE WHATSAPP MESSAGE
+            // CREATE CONTACT MESSAGE
 
-            const whatsappMessage =
+            const contactMessage =
 
                 `${t.whatsappMessageTitle}
 
@@ -330,27 +328,27 @@ ${t.whatsappMessage}:
 ${message}`;
 
 
-            // CREATE WHATSAPP URL
+            // OPEN THE SELECTED CONTACT ROUTE
 
-            const whatsappURL =
-                "https://wa.me/" +
-                whatsappNumber +
-                "?text=" +
-                encodeURIComponent(whatsappMessage);
+            if (contactMethod === "email") {
+                const mailtoURL =
+                    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.whatsappMessageTitle)}` +
+                    `&body=${encodeURIComponent(contactMessage)}`;
+                window.location.href = mailtoURL;
+                return;
+            }
 
+            if (contactMethod === "whatsapp") {
+                const whatsappURL =
+                    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(contactMessage)}`;
+                const whatsappWindow = window.open(
+                    whatsappURL,
+                    "_blank"
+                );
 
-            // OPEN WHATSAPP
-
-            const whatsappWindow = window.open(
-                whatsappURL,
-                "_blank"
-            );
-
-
-            // FALLBACK IF POPUP IS BLOCKED
-
-            if (!whatsappWindow) {
-                window.location.href = whatsappURL;
+                if (!whatsappWindow) {
+                    window.location.href = whatsappURL;
+                }
             }
 
         });
@@ -556,6 +554,39 @@ ${message}`;
         }
 
 
+        // PROJECT 1B: NOIR CAFE WEBSITE
+
+        const noirWebsiteCard =
+            document.querySelectorAll("#portfolio .portfolio-card")[3];
+
+        if (noirWebsiteCard) {
+            const description = noirWebsiteCard.querySelectorAll("p");
+
+            if (description[0]) {
+                description[0].textContent = t.noirWebsiteDescription;
+            }
+
+            if (description[1]) {
+                const strong = description[1].querySelector("strong");
+                const span = description[1].querySelector("span");
+
+                if (strong) {
+                    strong.textContent = t.projectType;
+                }
+
+                if (span) {
+                    span.textContent = t.webDevelopment;
+                }
+            }
+
+            const link = noirWebsiteCard.querySelector("a");
+
+            if (link) {
+                link.textContent = t.viewProject;
+            }
+        }
+
+
         // PROJECT 2: NEXTECH
 
         const nextechCard =
@@ -743,11 +774,17 @@ ${message}`;
 
         // SELECT
 
-        const selectOption =
-            document.querySelector("#contact select option");
+        const selectOptions =
+            document.querySelectorAll("#contact select[name=\"service\"] option");
 
-        if (selectOption) {
-            selectOption.textContent = t.select;
+        if (selectOptions.length) {
+            selectOptions[0].textContent = t.select;
+
+            selectOptions.forEach(function (option) {
+                if (t[option.value]) {
+                    option.textContent = t[option.value];
+                }
+            });
         }
 
 
