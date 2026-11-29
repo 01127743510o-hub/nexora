@@ -273,6 +273,11 @@ digital solutions that make a real difference.`,
                     '[name="contact"]:checked'
                 )?.value || "";
 
+            if (!contactMethod) {
+                alert("Please select Email or WhatsApp as your preferred contact method.");
+                return;
+            }
+
             const message =
                 contactForm.querySelector('[name="message"]').value.trim();
 
